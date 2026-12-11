@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>SUPER SUPER TV</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@0.14.17/dist/hls.min.js"></script>
 <style>
 :root{--bg:#080b12;--panel:#111827;--panel2:#182235;--line:#263449;--txt:#f4f7fb;--muted:#9ba9bd;--accent:#ff334f;--blue:#4aa3ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#18253b 0,#080b12 55%);color:var(--txt);font:15px/1.45 Arial,Helvetica,sans-serif}
@@ -56,22 +57,22 @@ header{background:#080b12;border-bottom:1px solid #253247}
 <body>
 <header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>SUPER SUPER TV</div><div class="head-right"><span class="pill">EN VIVO · CINE</span><span class="pill">ECUADOR</span></div></header>
 <main>
-<section class="hero"><div class="hero-main"><div class="eyebrow">Tu televisión en un solo lugar</div><h1>Canales para elegir.<br>Reproducción integrada.</h1><p>Selecciona un canal desde la pantalla principal. No necesitas agregar enlaces ni crear una cuenta en esta aplicación.</p></div><div class="hero-side"><div><strong id="count">27</strong><br><span>canales precargados en el catálogo</span></div><div><span>Compatible con navegadores webOS 4.x y pantallas grandes</span></div></div></section>
+<section class="hero"><div class="hero-main"><div class="eyebrow">Tu televisión en un solo lugar</div><h1>Canales para elegir.<br>Reproducción integrada.</h1><p>Selecciona un canal. Las fuentes se muestran dentro de este reproductor; la app no abre páginas externas.</p></div><div class="hero-side"><div><strong id="count">27</strong><br><span>canales precargados en el catálogo</span></div><div><span>Compatible con navegadores webOS 4.x y pantallas grandes</span></div></div></section>
 <div class="toolbar"><div class="tabs"><button class="tab active" data-filter="all">Todos</button><button class="tab" data-filter="ecuador">Ecuador</button><button class="tab" data-filter="cine">Películas</button><button class="tab" data-filter="favoritos">★ Favoritos</button></div><input id="search" class="search" placeholder="Buscar canal..." autocomplete="off"></div>
 <div class="section-head"><h2 id="sectionTitle">Todos los canales</h2><span id="shown">27 disponibles en el catálogo</span></div>
 <div id="grid" class="grid"></div>
-<footer>SUPER SUPER TV · Catálogo precargado. Elige entre varias fuentes precargadas por canal. La disponibilidad depende del proveedor y sus permisos de reproducción.</footer>
+<footer>SUPER SUPER TV · Canales precargados. Reproductor interno HLS y reproductores oficiales insertables. La disponibilidad depende del emisor y sus permisos.</footer>
 </main>
 <div id="playerWrap" class="player-wrap" aria-hidden="true"><div class="player"><div class="player-head"><strong id="playerTitle">Reproductor</strong><button class="close" id="close">✕ Cerrar</button></div><div id="screen" class="screen"><div class="placeholder">Selecciona una fuente disponible.</div></div><div class="sourcebar" id="sourcebar"></div><div class="note" id="playerNote"></div></div></div>
 <script>
 const channels = [
-{id:'ecuavisa',name:'Ecuavisa',group:'ecuador',category:'General',mark:'EC',color:'#db293b',kind:'youtube',channel:'UCRUV3nUNSc-xpBrTwQOCQQg',note:'Canal de YouTube. El reproductor mostrará el directo si está activo y permite inserción.'},
-{id:'tc',name:'TC Televisión',group:'ecuador',category:'General',mark:'TC',color:'#e52d38',kind:'youtube',channel:'UCMDsWeFwRQ5BRzNLFzpc-ew',note:'Canal de YouTube. El directo puede variar según programación y permisos.'},
-{id:'rts',name:'RTS',group:'ecuador',category:'Noticias',mark:'RTS',color:'#f0a51b',kind:'youtube',channel:'UCbJlOuKPXNgdSk4CjEgqvjA',note:'Canal de YouTube. El directo puede no estar activo permanentemente.'},
-{id:'gama',name:'Gamavisión',group:'ecuador',category:'General',mark:'GAMA',color:'#247ac7',kind:'youtube',channel:'UCSH_yLLSMUW3_Ih_RCpxVvA',note:'Canal de YouTube. La señal depende de una emisión disponible.'},
-{id:'teleamazonas',name:'Teleamazonas',group:'ecuador',category:'General',mark:'TA',color:'#f04438',kind:'youtube',channel:'UCCwRtme3lumNRQXMO2EvCvw',note:'Canal de YouTube. Algunas transmisiones pueden requerir acceso o bloquear inserción.'},
-{id:'oromar',name:'Oromar TV',group:'ecuador',category:'General',mark:'ORO',color:'#1e9d8d',kind:'youtube',channel:'UCzFe9cWL6OUi141xZj1pzkA',note:'Canal de YouTube. No garantiza una señal continua 24/7.'},
-{id:'ecuadortv',name:'Ecuador TV',group:'ecuador',category:'Público',mark:'ECTV',color:'#2c7c59',kind:'youtube',channel:'UCfXVS_zw_XmAx8iIiia1IkA',note:'Canal de YouTube. El directo depende de la programación oficial.'},
+{id:'ecuavisa',name:'Ecuavisa',group:'ecuador',category:'General',mark:'EC',color:'#db293b',kind:'hls',note:'Señal HLS candidata encontrada en una lista pública; disponibilidad no verificada.'},
+{id:'tc',name:'TC Televisión',group:'ecuador',category:'General',mark:'TC',color:'#e52d38',kind:'hls',note:'HLS directo con alternativa pública; el servidor puede cambiar o restringir acceso.'},
+{id:'rts',name:'RTS',group:'ecuador',category:'Noticias',mark:'RTS',color:'#f0a51b',kind:'hls',note:'Dos direcciones HLS candidatas; la disponibilidad depende de sus servidores.'},
+{id:'gama',name:'Gamavisión',group:'ecuador',category:'General',mark:'GAMA',color:'#247ac7',kind:'hls',note:'Dirección HLS candidata de una lista pública; no es un feed oficial confirmado.'},
+{id:'teleamazonas',name:'Teleamazonas',group:'ecuador',category:'General',mark:'TA',color:'#f04438',kind:'hls',note:'Dos fuentes HLS candidatas; la disponibilidad depende del proveedor.'},
+{id:'oromar',name:'Oromar TV',group:'ecuador',category:'General',mark:'ORO',color:'#1e9d8d',kind:'hls',note:'Dirección HLS candidata; el proveedor puede limitar el acceso.'},
+{id:'ecuadortv',name:'Ecuador TV',group:'ecuador',category:'Público',mark:'ECTV',color:'#2c7c59',kind:'hls',note:'Dirección HLS candidata; verificar continuidad y autorización.'},
 {id:'filmrise',name:'FilmRise Movies',group:'cine',category:'Películas',mark:'FR',color:'#c32d45',kind:'youtube',channel:'UC8IHAQMuiJdY6ALuhG7iU8Q',note:'Canal oficial FilmRise Movies. Ofrece películas completas; el canal de YouTube no equivale necesariamente a una señal lineal 24/7.'},
 {id:'pluto',name:'Pluto TV Cine',group:'cine',category:'FAST',mark:'PLUTO',color:'#6a54db',kind:'site',url:'https://pluto.tv/ec/live-tv',note:'Servicio FAST oficial disponible en Ecuador. El proveedor controla el catálogo y la reproducción embebida puede estar bloqueada.'},
 {id:'plex',name:'Plex TV Gratis',group:'cine',category:'FAST',mark:'PLEX',color:'#d8a326',kind:'site',url:'https://watch.plex.tv/live-tv',note:'Servicio FAST oficial. La disponibilidad de canales varía por país y algunos contenidos pueden requerir iniciar sesión.'},
@@ -95,54 +96,132 @@ const channels = [
 ];
 const channelSources = {
   "ecuavisa": [
-    {"label":"Señal directa HLS","url":"https://noticierolive.netromedia.net/noticierolive/noticierolive/playlist.m3u8","type":"hls"}
+    {label:"Ecuavisa HLS · DPS",url:"https://redirector.dps.live/hls-video/c54ac2799874375c81c1672abb700870537c5223/ecuavisa/ecuavisa.smil/playlist.m3u8",type:"hls"},
+    {label:"Ecuavisa HLS · lista pública",url:"http://186.33.57.100:8000/play/a2cl/index.m3u8",type:"hls"},
+    {label:"Ecuavisa Guayaquil · HLS temporal",url:"https://dai.google.com/linear/hls/event/GyPkTVDZSXGhpOvxPK7m2g/master.m3u8",type:"hls"},
+    {label:"Ecuavisa · sitio oficial integrado",url:"https://www.ecuavisa.com/envivo",type:"embed"}
   ],
-  "tc": [{"label":"Señal oficial","url":"https://tctelevision.com/envivo/","type":"page"}],
-  "rts": [{"label":"Señal oficial","url":"https://www.rts.com.ec/envivo/","type":"page"}],
-  "gama": [{"label":"Sitio oficial","url":"https://www.gamavision.com.ec/","type":"page"}],
-  "teleamazonas": [{"label":"Sitio oficial","url":"https://www.teleamazonas.com/","type":"page"}],
-  "oromar": [{"label":"Señal oficial","url":"https://oromartv.com/tv-en-vivo","type":"page"}],
-  "ecuadortv": [{"label":"Sitio oficial","url":"https://www.ecuadortv.ec/","type":"page"}]
+  "tc": [
+    {label:"TC Televisión · HLS lista pública",url:"http://186.33.57.100:8000/play/a2bd/index.m3u8",type:"hls"},
+    {label:"TC Televisión · reproductor oficial",url:"https://geo.dailymotion.com/player.html?video=x7wijay",type:"embed"}
+  ],
+  "rts": [
+    {label:"RTS · HLS CloudFront",url:"https://d2qsan2ut81n2k.cloudfront.net/live/72a3661e-1019-45f8-af10-af59f6ef6222/ts:abr.m3u8",type:"hls"},
+    {label:"RTS · HLS lista pública",url:"http://186.33.57.100:8000/play/a19l/index.m3u8",type:"hls"},
+    {label:"RTS · página oficial integrada",url:"https://www.rts.com.ec/envivo/",type:"embed"}
+  ],
+  "gama": [
+    {label:"Gamavisión · HLS lista pública",url:"https://stream.esradioecuador.com/hls/stream.m3u8",type:"hls"},
+    {label:"Gamavisión · reproductor oficial",url:"https://player.restream.io/?token=77cfdfc9c29942e885a36f6ea492123e",type:"embed"}
+  ],
+  "teleamazonas": [
+    {label:"Teleamazonas · HLS principal",url:"https://teleamazonas-live.cdn.vustreams.com/live/0fc97608-6057-4db8-9af7-102c21ac18af/live.isml/0fc97608-6057-4db8-9af7-102c21ac18af.m3u8",type:"hls"},
+    {label:"Teleamazonas · HLS alternativo",url:"https://teleamazonas-live.cdn.vustreams.com/live/fd4ab346-b4e3-4628-abf0-b5a1bc192428/live.isml/fd4ab346-b4e3-4628-abf0-b5a1bc192428.m3u8",type:"hls"},
+    {label:"Teleamazonas · directo oficial YouTube",url:"https://www.youtube.com/embed/live_stream?channel=UCCwRtme3lumNRQXMO2EvCvw&autoplay=1&playsinline=1",type:"embed"}
+  ],
+  "oromar": [
+    {label:"Oromar TV · HLS servidor oficial",url:"https://stream.oromar.tv/hls/oromartv_hi/index.m3u8",type:"hls"},
+    {label:"Oromar TV · HLS alternativo",url:"http://45.224.97.181:9999/Oromar/index.m3u8",type:"hls"},
+    {label:"Oromar TV+ · HLS",url:"https://stream.oromar.tv/hls/camriva/index.m3u8",type:"hls"},
+    {label:"Oromar TV · reproductor oficial",url:"https://oromartv.com/tv-en-vivo",type:"embed"}
+  ],
+  "ecuadortv": [
+    {label:"Ecuador TV · HLS",url:"https://video-eu1.streamerr.co/hls/s64029a8fdf/live.m3u8",type:"hls"},
+    {label:"Ecuador TV · alternativa pública",url:"http://186.33.57.100:8000/play/a2ce/index.m3u8",type:"hls"},
+    {label:"Educa TV · señal distinta",url:"https://avm.ecuamedia.net/educatv/live/playlist.m3u8",type:"hls"}
+  ]
 };
-let activeFilter='all', selected=null, favorites=JSON.parse(localStorage.getItem('sstv_favs')||'[]');
+let activeFilter='all', selected=null, activeSources=[], activeSourceIndex=0, favorites=JSON.parse(localStorage.getItem('sstv_favs')||'[]');
 const grid=document.getElementById('grid'), search=document.getElementById('search');
 function card(c){return `<article class="channel" data-id="${c.id}" tabindex="0" role="button" aria-label="Ver ${c.name}"><div class="art" style="background:radial-gradient(circle at 20% 15%,${c.color}99,#101827 72%)"><span class="tag">${c.group==='ecuador'?'ECUADOR':'CINE'}</span><span class="live">● ${c.group==='ecuador'?'TV':'FAST / CINE'}</span><div class="symbol">${c.mark}</div></div><div class="meta"><b>${c.name}</b><small>${c.category} · ${favorites.includes(c.id)?'★ Favorito':'Seleccionar'}</small></div></article>`}
 function render(){let q=search.value.toLowerCase().trim();let arr=channels.filter(c=>(activeFilter==='all'||(activeFilter==='favoritos'?favorites.includes(c.id):c.group===activeFilter))&&(!q||c.name.toLowerCase().includes(q)||c.category.toLowerCase().includes(q)));grid.innerHTML=arr.map(card).join('');document.getElementById('shown').textContent=`${arr.length} canales en el catálogo`;document.getElementById('sectionTitle').textContent=({all:'Todos los canales',ecuador:'Canales de Ecuador',cine:'Canales de películas',favoritos:'Tus favoritos'})[activeFilter];document.getElementById('count').textContent=channels.length;grid.querySelectorAll('.channel').forEach(el=>{el.addEventListener('click',()=>openChannel(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChannel(el.dataset.id)}})})}
 function youtubeEmbed(id){return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(id)}&autoplay=1&playsinline=1&rel=0`}
 function getSources(ch){
-  if(channelSources[ch.id]) return channelSources[ch.id];
-  if(ch.kind==='youtube') { if(ch.group==='cine') { const uploads='UU'+ch.channel.slice(2); return [{label:'Primera película disponible',url:`https://www.youtube.com/embed/videoseries?list=${uploads}&autoplay=1&playsinline=1&rel=0`,type:'youtube-playlist'}]; } return [{label:'Canal de video',url:`https://www.youtube.com/channel/${ch.channel}`,type:'web'}]; }
-  if(ch.url) return [{label:'Servicio / catálogo',url:ch.url,type:'web'}];
+  if(Object.prototype.hasOwnProperty.call(channelSources,ch.id)) return channelSources[ch.id];
+  if(ch.kind==='youtube' && ch.group==='cine') {
+    const uploads='UU'+ch.channel.slice(2);
+    return [{label:'Películas del canal',url:`https://www.youtube.com/embed/videoseries?list=${uploads}&autoplay=1&playsinline=1&rel=0`,type:'embed'}];
+  }
+  if(ch.kind==='pending') return [];
+  if(ch.url) return [{label:'Servicio no HLS',url:ch.url,type:'web'}];
   return [];
 }
-function loadSource(src){
+function loadSource(src, sourceIndex){
+  if(typeof sourceIndex==='number') activeSourceIndex=sourceIndex;
   const screen=document.getElementById('screen');
   screen.innerHTML='';
   document.querySelectorAll('#sourcebar button[data-source]').forEach(b=>b.classList.toggle('primary',b.dataset.source===src.label));
   if(src.type==='hls'){
     const video=document.createElement('video');
-    video.controls=true; video.autoplay=true; video.playsInline=true; video.preload='auto';
+    video.controls=true; video.autoplay=true; video.playsInline=true; video.setAttribute('playsinline',''); video.preload='auto';
     video.style.width='100%'; video.style.height='100%'; video.style.objectFit='contain'; video.style.background='#000';
     screen.appendChild(video);
-    video.src=src.url;
-    video.addEventListener('error',()=>{
-      screen.innerHTML='<div class="placeholder"><h3>La señal directa no está disponible</h3><p>El servidor puede estar fuera de línea o bloquear este dispositivo. No se mostrará una página de texto como si fuera televisión.</p><button class="smallbtn" onclick="location.reload()">Recargar aplicación</button></div>';
-    },{once:true});
-    const play=video.play(); if(play&&play.catch)play.catch(()=>{});
-    document.getElementById('playerNote').textContent='Señal de video directa. Si el proveedor bloquea la conexión o el navegador no admite el formato, la reproducción no podrá iniciarse.';
+    let hls=null, failed=false, watchdog=null, hasVideoTrack=false;
+    const showError=(msg)=>{
+      if(failed)return; failed=true;
+      if(watchdog)clearTimeout(watchdog);
+      if(hls){try{hls.destroy()}catch(e){}}
+      if(activeSourceIndex+1<activeSources.length){
+        document.getElementById('playerNote').textContent='La fuente no entregó video o falló. Probando alternativa '+(activeSourceIndex+2)+' de '+activeSources.length+'…';
+        setTimeout(()=>loadSource(activeSources[activeSourceIndex+1],activeSourceIndex+1),300);
+        return;
+      }
+      screen.innerHTML='<div class="placeholder"><h3>La señal no entrega imagen compatible</h3><p>'+msg+'</p><p>Se probaron '+activeSources.length+' fuentes internas. No se abrió ninguna página externa.</p></div>';
+      document.getElementById('playerNote').textContent='No se detectó una pista de video reproducible en las fuentes disponibles.';
+    };
+    const checkVideo=()=>{
+      if(failed)return;
+      if(video.videoWidth>0 && video.videoHeight>0){hasVideoTrack=true; if(watchdog)clearTimeout(watchdog);}
+      else if(video.readyState>=2){showError('La transmisión parece contener audio, pero no una pista de video decodificable.');}
+    };
+    video.addEventListener('loadedmetadata',checkVideo);
+    video.addEventListener('playing',checkVideo);
+    video.addEventListener('error',()=>showError('El navegador no pudo decodificar el flujo de video.'),{once:true});
+    watchdog=setTimeout(()=>{
+      if(!hasVideoTrack)showError('No llegó una pista de video después de esperar. Puede ser un flujo solo de audio o un códec incompatible.');
+    },12000);
+    if(video.canPlayType('application/vnd.apple.mpegurl')){
+      video.src=src.url;
+      const p=video.play(); if(p&&p.catch)p.catch(()=>{});
+    } else if(window.Hls && Hls.isSupported()){
+      hls=new Hls({enableWorker:false,lowLatencyMode:false});
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MEDIA_ATTACHED,()=>hls.loadSource(src.url));
+      hls.on(Hls.Events.MANIFEST_PARSED,(event,data)=>{
+        try{
+          const levels=data.levels||[];
+          const hasVideo=levels.some(level=>!!level.videoCodec);
+          const hasAudio=levels.some(level=>!!level.audioCodec);
+          if(!hasVideo && hasAudio){showError('La lista HLS anuncia audio, pero no una pista de video.');return;}
+        }catch(e){}
+        const p=video.play(); if(p&&p.catch)p.catch(()=>{});
+      });
+      hls.on(Hls.Events.ERROR,(event,data)=>{
+        if(data && data.fatal){
+          if(data.type===Hls.ErrorTypes.NETWORK_ERROR) showError('No se pudo obtener la lista HLS o sus segmentos.');
+          else if(data.type===Hls.ErrorTypes.MEDIA_ERROR) showError('El códec o la pista de video no es compatible con este navegador.');
+          else showError('El servidor rechazó la reproducción.');
+        }
+      });
+    } else {
+      showError('Este navegador no tiene soporte HLS nativo ni pudo cargar el motor HLS.js.');
+    }
+    document.getElementById('playerNote').textContent='Verificando audio e imagen. Si una fuente solo entrega audio, se probará la siguiente automáticamente.';
     return;
   }
   if(src.type==='page'||src.type==='web'||src.type==='official'||src.type==='directory'){
-    screen.innerHTML='<div class="placeholder"><h3>Señal integrada no disponible</h3><p>Esta fuente es una página web, no un enlace directo de video. Para evitar el error de mostrar noticias, botones o texto dentro del televisor, no se carga como si fuera una señal.</p><p>Estamos esperando una dirección de video compatible y autorizada del canal.</p></div>';
-    document.getElementById('playerNote').textContent='Fuente descartada: no entrega una señal de video directa que podamos confirmar en este reproductor.';
+    if(src.type==='web' && src.officialEmbed){ /* intentionally reserved for approved player embeds */ } else {
+    screen.innerHTML='<div class="placeholder"><h3>Este canal no ofrece video integrado</h3><p>Esta fuente es una página web, no un enlace directo de video. Para evitar el error de mostrar noticias, botones o texto dentro del televisor, no se carga como si fuera una señal.</p><p>La fuente seleccionada no es una transmisión de video. Prueba la fuente oficial integrada.</p></div>';
+    document.getElementById('playerNote').textContent='No se abrió ninguna página externa. Esta dirección no contiene una señal de video compatible.';
     return;
+    }
   }
   const frame=document.createElement('iframe');
   frame.src=src.url; frame.title=selected.name+' — '+src.label;
-  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen=true;
+  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen=true; frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-forms');
   frame.referrerPolicy='strict-origin-when-cross-origin'; frame.loading='eager';
   screen.appendChild(frame);
-  document.getElementById('playerNote').textContent=selected.note+' Fuente: '+src.label+'. La reproducción depende de los permisos del proveedor.';
+  document.getElementById('playerNote').textContent=selected.note+' Fuente integrada: '+src.label+'. Si el proveedor bloquea la inserción, esta alternativa no podrá mostrarse.';
 }
 function openChannel(id){
   selected=channels.find(c=>c.id===id);if(!selected)return;
@@ -150,19 +229,21 @@ function openChannel(id){
   const bar=document.getElementById('sourcebar');
   bar.innerHTML='';
   const sources=getSources(selected);
+  activeSources=sources; activeSourceIndex=0;
   if(!sources.length){
-    document.getElementById('screen').innerHTML='<div class="placeholder">No hay una fuente configurada para este canal.</div>';
+    document.getElementById('screen').innerHTML='<div class="placeholder"><h3>Señal HLS no disponible</h3><p>No hay una fuente de video directa disponible para este canal. No se abrirá ninguna página externa ni se mostrará una web como si fuera televisión.</p></div>';
+    document.getElementById('playerNote').textContent='No se ha confirmado una señal de video directa para este canal.';
   } else {
     sources.forEach((src,i)=>{
       const b=document.createElement('button');
       b.textContent=src.label;
       b.dataset.source=src.label;
-      b.onclick=()=>loadSource(src);
+      b.onclick=()=>loadSource(src,i);
       bar.appendChild(b);
     });
     const retry=document.createElement('button');
     retry.textContent='↻ Recargar señal';
-    retry.onclick=()=>{const active=bar.querySelector('button.primary')||bar.querySelector('button[data-source]');if(active){const s=sources.find(x=>x.label===active.dataset.source)||sources[0];loadSource(s)}};
+    retry.onclick=()=>{const active=bar.querySelector('button.primary')||bar.querySelector('button[data-source]');if(active){const idx=sources.findIndex(x=>x.label===active.dataset.source);const s=sources[idx>=0?idx:0];loadSource(s,idx>=0?idx:0)}};
     bar.appendChild(retry);
     loadSource(sources[0]);
   }
