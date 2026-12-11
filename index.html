@@ -93,7 +93,17 @@ const channels = [
 {id:'publicdomain',name:'Cine Dominio Público',group:'cine',category:'Clásicos',mark:'PD',color:'#577e6b',kind:'site',url:'https://archive.org/details/movies',note:'Colección de archivo; verificar licencia de cada obra. No es un canal en vivo 24/7.'},
 {id:'plexaction',name:'Plex Acción',group:'cine',category:'Acción',mark:'P-A',color:'#a65b36',kind:'site',url:'https://watch.plex.tv/live-tv',note:'Acceso al servicio FAST de Plex; los canales concretos dependen de la región.'}
 ];
-const channelSources = {"ecuavisa": [{"label": "Alternativa en vivo 1", "url": "https://www.tvenvivoecuador.com/canales-en-vivo/ecuavisa-en-vivo", "type": "web"}, {"label": "Sitio oficial Ecuavisa", "url": "https://www.ecuavisa.com/envivo", "type": "official"}], "tc": [{"label": "Alternativa en vivo 1", "url": "https://www.tvenvivoecuador.com/canales-en-vivo/tc-television-en-vivo", "type": "web"}, {"label": "Sitio oficial TC", "url": "https://tctelevision.com/envivo/", "type": "official"}], "rts": [{"label": "Alternativa en vivo 1", "url": "https://www.tvenvivoecuador.com/canales-en-vivo/rts-en-vivo", "type": "web"}, {"label": "Sitio oficial RTS", "url": "https://www.rts.com.ec/envivo/", "type": "official"}], "gama": [{"label": "Sitio oficial Gamavisión", "url": "https://www.gamavision.com.ec/", "type": "official"}, {"label": "Alternativa catálogo", "url": "https://tv-porinternet.tv/canal/gamavision-en-vivo", "type": "directory"}], "teleamazonas": [{"label": "Alternativa en vivo 1", "url": "https://www.tvenvivoecuador.com/canales-en-vivo/teleamazonas", "type": "web"}, {"label": "Sitio oficial Teleamazonas", "url": "https://www.teleamazonas.com/", "type": "official"}], "oromar": [{"label": "Alternativa en vivo 1", "url": "https://www.tvenvivoecuador.com/canales-en-vivo/oromar-en-vivo", "type": "web"}, {"label": "Sitio oficial Oromar", "url": "https://oromartv.com/tv-en-vivo", "type": "official"}], "ecuadortv": [{"label": "Alternativa en vivo 1", "url": "https://www.tvenvivoecuador.com/canales-en-vivo/ecuador-tv-en-vivo", "type": "web"}, {"label": "Sitio oficial Ecuador TV", "url": "https://www.ecuadortv.ec/", "type": "official"}]};
+const channelSources = {
+  "ecuavisa": [
+    {"label":"Señal directa HLS","url":"https://noticierolive.netromedia.net/noticierolive/noticierolive/playlist.m3u8","type":"hls"}
+  ],
+  "tc": [{"label":"Señal oficial","url":"https://tctelevision.com/envivo/","type":"page"}],
+  "rts": [{"label":"Señal oficial","url":"https://www.rts.com.ec/envivo/","type":"page"}],
+  "gama": [{"label":"Sitio oficial","url":"https://www.gamavision.com.ec/","type":"page"}],
+  "teleamazonas": [{"label":"Sitio oficial","url":"https://www.teleamazonas.com/","type":"page"}],
+  "oromar": [{"label":"Señal oficial","url":"https://oromartv.com/tv-en-vivo","type":"page"}],
+  "ecuadortv": [{"label":"Sitio oficial","url":"https://www.ecuadortv.ec/","type":"page"}]
+};
 let activeFilter='all', selected=null, favorites=JSON.parse(localStorage.getItem('sstv_favs')||'[]');
 const grid=document.getElementById('grid'), search=document.getElementById('search');
 function card(c){return `<article class="channel" data-id="${c.id}" tabindex="0" role="button" aria-label="Ver ${c.name}"><div class="art" style="background:radial-gradient(circle at 20% 15%,${c.color}99,#101827 72%)"><span class="tag">${c.group==='ecuador'?'ECUADOR':'CINE'}</span><span class="live">● ${c.group==='ecuador'?'TV':'FAST / CINE'}</span><div class="symbol">${c.mark}</div></div><div class="meta"><b>${c.name}</b><small>${c.category} · ${favorites.includes(c.id)?'★ Favorito':'Seleccionar'}</small></div></article>`}
@@ -108,19 +118,31 @@ function getSources(ch){
 function loadSource(src){
   const screen=document.getElementById('screen');
   screen.innerHTML='';
-  const frame=document.createElement('iframe');
-  frame.src=src.url;
-  if(src.url.includes('tvenvivoecuador.com/canales-en-vivo/')) frame.classList.add('crop-provider');
-  frame.title=selected.name+' — '+src.label;
-  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';
-  frame.allowFullscreen=true;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.setAttribute('credentialless','false');
-  frame.loading='eager';
-  screen.appendChild(frame);
-  document.getElementById('playerNote').textContent =
-    `${selected.note} Fuente seleccionada: ${src.label}. El reproductor centra automáticamente la señal. En canales de películas de YouTube se intenta iniciar el video más reciente disponible del canal; los servicios externos pueden exigir sus propios permisos o bloquear la reproducción integrada.`;
   document.querySelectorAll('#sourcebar button[data-source]').forEach(b=>b.classList.toggle('primary',b.dataset.source===src.label));
+  if(src.type==='hls'){
+    const video=document.createElement('video');
+    video.controls=true; video.autoplay=true; video.playsInline=true; video.preload='auto';
+    video.style.width='100%'; video.style.height='100%'; video.style.objectFit='contain'; video.style.background='#000';
+    screen.appendChild(video);
+    video.src=src.url;
+    video.addEventListener('error',()=>{
+      screen.innerHTML='<div class="placeholder"><h3>La señal directa no está disponible</h3><p>El servidor puede estar fuera de línea o bloquear este dispositivo. No se mostrará una página de texto como si fuera televisión.</p><button class="smallbtn" onclick="location.reload()">Recargar aplicación</button></div>';
+    },{once:true});
+    const play=video.play(); if(play&&play.catch)play.catch(()=>{});
+    document.getElementById('playerNote').textContent='Señal de video directa. Si el proveedor bloquea la conexión o el navegador no admite el formato, la reproducción no podrá iniciarse.';
+    return;
+  }
+  if(src.type==='page'||src.type==='web'||src.type==='official'||src.type==='directory'){
+    screen.innerHTML='<div class="placeholder"><h3>Señal integrada no disponible</h3><p>Esta fuente es una página web, no un enlace directo de video. Para evitar el error de mostrar noticias, botones o texto dentro del televisor, no se carga como si fuera una señal.</p><p>Estamos esperando una dirección de video compatible y autorizada del canal.</p></div>';
+    document.getElementById('playerNote').textContent='Fuente descartada: no entrega una señal de video directa que podamos confirmar en este reproductor.';
+    return;
+  }
+  const frame=document.createElement('iframe');
+  frame.src=src.url; frame.title=selected.name+' — '+src.label;
+  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen=true;
+  frame.referrerPolicy='strict-origin-when-cross-origin'; frame.loading='eager';
+  screen.appendChild(frame);
+  document.getElementById('playerNote').textContent=selected.note+' Fuente: '+src.label+'. La reproducción depende de los permisos del proveedor.';
 }
 function openChannel(id){
   selected=channels.find(c=>c.id===id);if(!selected)return;
